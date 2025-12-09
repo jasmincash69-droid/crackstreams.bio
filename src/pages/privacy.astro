@@ -1,0 +1,27 @@
+---
+import site from '../data/site.json';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).href;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Privacy Policy - {site.sitename}</title>
+    <meta name="description" content="Privacy policy for {site.sitename}" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      body{background:#0e1621;color:#fff;font-family:system-ui,Segoe UI,Arial;margin:0}
+      .container{max-width:900px;margin:0 auto;padding:24px}
+      header{background:#000;padding:8px}
+      header .brand{color:#fff;font-weight:700}
+      footer{background:#0a0a0a;padding:16px;color:#ccc;margin:0}
+    </style>
+  </head>
+  <body>
+    <header><div class="container"><a class="brand" href="/">{site.sitename}</a></div></header>
+    <main class="container">
+      <div set:html={site.privacy_html}></div>
+    </main>
+  </body>
+</html>
